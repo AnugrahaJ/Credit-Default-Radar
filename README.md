@@ -94,7 +94,7 @@ Every signal catches part of the risk and misses the rest. Burden is strongest b
 - **Threshold:** set from the cost of a bad loan versus a rejected good customer, not the default 0.5
 - **Risk bands:** low / medium / high, each with an action (approve / manual review / decline)
 
-## 4. Explainability — SHAP (planned)
+## 4. Explainability — SHAP 
 Global drivers of default, individual explanations for 2–3 applicants, and a check that the drivers make financial sense.
 
 ## 5. AI Credit Note — Groq + LLaMA (planned)
@@ -102,9 +102,6 @@ A function that takes an applicant's details, default probability, risk band and
 
 ## 6. API — FastAPI (planned)
 One endpoint that takes an applicant's details and returns the probability, risk band, top reasons and credit note.
-
-## 7. PySpark Replication (planned)
-Cleaning, EDA and feature engineering rebuilt in PySpark to learn the Spark workflow. The dataset is small enough for pandas, so this is for learning, not scale.
 
 ---
 
