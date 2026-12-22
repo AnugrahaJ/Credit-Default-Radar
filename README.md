@@ -20,7 +20,17 @@ Credit Default Radar answers all three. A LightGBM model estimates the probabili
 | Output | Probability, band, top reasons and an LLM credit note, via API |
 
 ---
+## What I Built
 
+1. **Cleaned the data** (32,581 → 32,409 applications) with each decision justified, and kept missing employment as a signal rather than hiding it.
+2. **Ran lender-focused EDA** around four questions (can they repay, have they repaid, what's the loan for, what did the lender think) and found a sharp default cliff at 30% loan-to-income that the lender's own grade misses.
+3. **Built and compared three models** (logistic regression, random forest, LightGBM), tested for leakage from the lender's grade and rate, and chose LightGBM without them.
+4. **Calibrated the scores** so the predicted probability of default matches the real default rate.
+5. **Set decision rules from expected-loss costs** (a bad loan costs ~6× a lost customer) and mapped scores into approve / review / decline bands.
+6. **Explained every prediction with SHAP**, and checked the drivers made financial sense against the EDA.
+7. **Generated AI credit notes** with an LLM that can only explain the model's reasons, never invent its own. Seven failure types were found in testing and fixed.
+8. **Served the pipeline through FastAPI**, which returns the probability, band, reasons and note for any applicant.
+   
 ## Business Problem
 
 Lending errors are not equal. Approving an applicant who defaults loses most of the principal. Rejecting an applicant who would have repaid loses the interest income and the customer. A useful credit model has to do more than rank applicants: it needs a decision rule that reflects this cost asymmetry, and explanations a loan officer can trust and act on.
